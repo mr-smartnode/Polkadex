@@ -27,7 +27,6 @@ use sp_runtime::{
 use crate::pallet as asset_handler;
 
 use frame_support::PalletId;
-use sp_runtime::traits::AccountIdConversion;
 
 type UncheckedExtrinsic = frame_system::mocking::MockUncheckedExtrinsic<Test>;
 type Block = frame_system::mocking::MockBlock<Test>;
@@ -132,6 +131,7 @@ impl pallet_assets::Config for Test {
 
 parameter_types! {
 	pub const ChainId: u8 = 1;
+	pub const ParachainNetworkId: u8 = 1;
 	pub const ProposalLifetime: u64 = 1000;
 	pub const ChainbridgePalletId: PalletId = PalletId(*b"CSBRIDGE");
 }
@@ -152,12 +152,12 @@ impl asset_handler::Config for Test {
 	type AssetCreateUpdateOrigin = frame_system::EnsureSigned<Self::AccountId>;
 	type TreasuryPalletId = ChainbridgePalletId;
 	type WeightInfo = crate::weights::WeightInfo<Test>;
+	type ParachainNetworkId = ParachainNetworkId;
 }
 
 // Build genesis storage according to the mock runtime.
 pub fn new_test_ext() -> sp_io::TestExternalities {
 	let _alice = 1u64;
-	let bridge_id: u64 = PalletId(*b"polka/bg").into_account_truncating();
 	let mut t = system::GenesisConfig::default().build_storage::<Test>().unwrap();
 	pallet_balances::GenesisConfig::<Test>::default()
 		.assimilate_storage(&mut t)
